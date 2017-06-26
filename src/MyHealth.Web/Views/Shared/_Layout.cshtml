@@ -1,4 +1,5 @@
-﻿@inject Microsoft.ApplicationInsights.Extensibility.TelemetryConfiguration TelemetryConfiguration
+﻿@inject Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet JavaScriptSnippet
+@inject Microsoft.ApplicationInsights.Extensibility.TelemetryConfiguration TelemetryConfiguration
 @{
     ViewData["Title"] = "HealthClinic.biz";
 }
@@ -8,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"]</title>
-    @Html.ApplicationInsightsJavaScript(TelemetryConfiguration)
+
 
     <environment names="Development">
         <link rel="stylesheet" href="~/css/public-site.css"/>
@@ -16,6 +17,47 @@
     <environment names="Staging,Production">
         <link rel="stylesheet" href="~/css/public-site.min.css" asp-file-version="true" />
     </environment>
+    @Html.Raw(JavaScriptSnippet.FullScript)
+    <script type="text/javascript">
+    var appInsights = window.appInsights || function(config) {
+        function i(config) {
+            t[config] = function() {
+                var i = arguments;
+                t.queue.push(function() {
+                    t[config].apply(t, i)
+                })
+            }
+        }
+        var t = {
+                config: config
+            },
+            u = document,
+            e = window,
+            o = "script",
+            s = "AuthenticatedUserContext",
+            h = "start",
+            c = "stop",
+            l = "Track",
+            a = l + "Event",
+            v = l + "Page",
+            y = u.createElement(o),
+            r, f;
+        y.src = config.url || "https://az416426.vo.msecnd.net/scripts/a/ai.0.js";
+        u.getElementsByTagName(o)[0].parentNode.appendChild(y);
+        try {
+            t.cookie = u.cookie
+        } catch (p) {}
+        for (t.queue = [], t.version = "1.0", r = ["Event", "Exception", "Metric", "PageView", "Trace", "Dependency"]; r.length;) i("track" + r.pop());
+        return i("set" + s), i("clear" + s), i(h + a), i(c + a), i(h + v), i(c + v), i("flush"), config.disableExceptionTracking || (r = "onerror", i("_" + r), f = e[r], e[r] = function(config, i, u, e, o) {
+            var s = f && f(config, i, u, e, o);
+            return s !== !0 && t["_" + r](config, i, u, e, o), s
+        }), t
+    }({
+        instrumentationKey: "ece43510-5687-4450-96e5-09649f93a7c2"
+    });
+    window.appInsights = appInsights;
+    appInsights.trackPageView();
+    </script>
 </head>
 <body>
     @RenderBody()

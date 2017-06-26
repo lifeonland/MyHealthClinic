@@ -2,3 +2,10 @@
 # This .gitignore file was automatically created by Microsoft(R) Visual Studio.
 ################################################################################
 
+/src/MyHealth.Web/wwwroot
+/src/MyHealth.Web/obj
+/src/MyHealth.Web/node_modules
+/.vs
+/.vs
+/src
+/test
