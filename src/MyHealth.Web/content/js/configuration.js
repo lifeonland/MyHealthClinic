@@ -1,7 +1,7 @@
 var MyHealthClinic = MyHealthClinic || {};
 
 MyHealthClinic.Config = function () {
-    var bingMapsKey = 'YOUR_BING_MAPS_KEY',
+    var bingMapsKey = 'AjTH6UWWDYhtSKaHFB4XAnalxXhSjb3UPRJEdDMHrdNvP1Hz-VSgvafxmsBbnW3v',
         infobBoxCompanyAddress = 'HealthClinic.biz',
         companyLocation = {
             Latitude: 40.7197044,

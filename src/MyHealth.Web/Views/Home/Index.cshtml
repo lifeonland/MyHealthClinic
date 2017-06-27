@@ -24,10 +24,10 @@
                 </div>
 
                 <ul class="nav navbar-nav">
-                    <li class="actived"><a href="#">HOME</a></li>
-                    <li><a href="#">JOIN US</a></li>
-                    <li><a href="#">TOUR INSIDE</a></li>
-                    <li><a href="#">CONTACT US</a></li>
+                    <li class="actived"><a href="#1">HOME</a></li>
+                    <li><a href="#2">JOIN US</a></li>
+                    <li><a href="#3">TOUR INSIDE</a></li>
+                    <li><a href="#4">CONTACT US</a></li>
                 </ul>
 
                 <ul class="nav navbar-nav login-container hidden-xs">
@@ -37,7 +37,7 @@
         </div>
     </nav>
 
-    <div class="banner">
+    <div class="banner" id="1">
 
         <div id="banner" class="carousel slide" data-ride="carousel">
             <ol class="carousel-indicators">
@@ -80,7 +80,7 @@
     </div>
 
 
-    <div class="banner-footer">
+    <div class="banner-footer" id="2">
         <span class="banner-footer-text-left">COME IN,</span>
         <button class="button button-pinkBordered button-big button-important font-size-20 margin-left-15 margin-right-15 ">JOIN US</button>
         <span class="banner-footer-text-right">& BE HEALTHY</span>
@@ -194,7 +194,7 @@
         </div>
     </section>
 
-    <section class="section-info experience-section row">
+    <section class="section-info experience-section row" id="3">
         <img src="~/images/public/home_photo_1.jpg" class="visible-sm col-sm-12" asp-append-version="true" />
         <div class="section-info-box col-xs-12 col-sm-12 col-md-6">
             <div class="section-info-box-inner">
@@ -296,20 +296,20 @@
 </main>
 
 
-<footer class="footer-container container-fluid row">
+<footer class="footer-container container-fluid row" id="4">
     <span class="footer-container-separator visible-xs"></span>
     <div class="footer-container-info col-sm-12 col-md-6">
         <div class="footer-container-info-logo">
             <img src="~/images/public/logo_home_footer.png" asp-append-version="true" />
         </div>
         <div class="footer-container-info-nav">
-            <a href="">HOME</a>
-            <a href="">JOIN US</a>
-            <a href="">TOUR INSIDE</a>
+            <a href="#1">HOME</a>
+            <a href="#2">JOIN US</a>
+            <a href="#3">TOUR INSIDE</a>
         </div>
         <div class="footer-container-info-politics-nav">
             <a href="">Sitemap</a>
-            <a href="">Contact</a>
+            <a href="#4">Contact</a>
             <a href="">Privacy</a>
             <a href="">Terms</a>
             <a href="">&copy; 2015 HealthClinic.biz</a>
