@@ -1,6 +1,6 @@
 ﻿using System.IO;
 using Microsoft.AspNetCore.Hosting;
-
+using System;
 
 namespace MyHealth.Web
 {
@@ -17,6 +17,8 @@ namespace MyHealth.Web
                 .Build();
 
             host.Run();
+            
+
         }
     }
 }
