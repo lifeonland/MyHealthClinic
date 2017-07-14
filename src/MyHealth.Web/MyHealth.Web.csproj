@@ -15,6 +15,7 @@
     <ApplicationInsightsResourceId>/subscriptions/4bab3646-2d9b-49e6-8afe-9363cd107f37/resourcegroups/MHC_Test/providers/microsoft.insights/components/mhcdevtest</ApplicationInsightsResourceId>
     <ApplicationInsightsAnnotationResourceId>/subscriptions/4bab3646-2d9b-49e6-8afe-9363cd107f37/resourcegroups/MHC_Test/providers/microsoft.insights/components/mhcdevtest</ApplicationInsightsAnnotationResourceId>
     <DockerComposeProjectPath>..\..\docker-compose.dcproj</DockerComposeProjectPath>
+    <DebugType>Full</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
