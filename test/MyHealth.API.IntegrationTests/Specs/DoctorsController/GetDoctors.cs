@@ -5,6 +5,7 @@ using FluentAssertions;
 using MyHealth.API.Infrastructure;
 using MyHealth.Model;
 using Xunit;
+using Microsoft.VisualStudio.CodeCoverage;
 
 namespace MyHealth.API.Specs.DoctorsController
 {
