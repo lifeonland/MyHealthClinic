@@ -9,3 +9,5 @@
 /.vs
 /src
 /test
+/package-lock.json
+/node_modules
