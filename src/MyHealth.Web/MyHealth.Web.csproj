@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Description>HealthClinic.biz</Description>
     <Authors>Microsoft</Authors>
-    <TargetFramework>netcoreapp1.0</TargetFramework>
+    <TargetFramework>netcoreapp2.1</TargetFramework>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <PreserveCompilationContext>true</PreserveCompilationContext>
     <AssemblyName>MyHealth.Web</AssemblyName>
