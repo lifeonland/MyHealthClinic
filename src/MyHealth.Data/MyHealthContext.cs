@@ -1,56 +1,60 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
-using MyHealth.Model;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore; // Provides DbSet and DbContextOptions
+using MyHealth.Model; // Provides Patient, Appointment, etc.
+using System;
 
 namespace MyHealth.Data
 {
-    public class MyHealthContext : IdentityDbContext<ApplicationUser, IdentityRole, string>
+    public class MyHealthContext : IdentityDbContext<ApplicationUser, IdentityRole<int>, int>
     {
-        public MyHealthContext(DbContextOptions<MyHealthContext> options)
-            :base(options)
+        public MyHealthContext(DbContextOptions<MyHealthContext> options) : base(options)
         {
         }
+
+        public DbSet<Patient> Patients { get; set; } = null!;
+        public DbSet<Appointment> Appointments { get; set; } = null!;
+        public DbSet<Doctor> Doctors { get; set; } = null!;
+        public DbSet<Tenant> Tenants { get; set; } = null!;
+        public DbSet<Medicine> Medicines { get; set; } = null!;
+        public DbSet<HomeAppointment> HomeAppointments { get; set; } = null!;
+        public DbSet<ClinicAppointment> ClinicAppointments { get; set; } = null!;
+        public DbSet<Tip> Tips { get; set; } = null!;
+        public DbSet<ExpensesSummary> ExpensesSummaries { get; set; } = null!;
+        public DbSet<PatientsSummary> PatientsSummaries { get; set; } = null!;
+        public DbSet<ClinicSummary> ClinicSummaries { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
-            builder.Entity<ClinicAppointment>().Property(a => a.AppointmentId).UseSqlServerIdentityColumn();
+            builder.Entity<ApplicationUser>(b => { b.Property(u => u.Id).ValueGeneratedOnAdd(); });
 
-            builder.Entity<ClinicAppointment>().HasOne(c => c.Patient).WithMany(p => p.ClinicAppointment).OnDelete(DeleteBehavior.Restrict);
-            builder.Entity<ClinicAppointment>().HasOne(c => c.Tenant).WithMany().OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<Patient>(b =>
+            {
+                b.HasKey(p => p.Id);
+                b.Property(p => p.Id).ValueGeneratedOnAdd().HasColumnType("int");
+                b.Property(p => p.FirstName).IsRequired().HasMaxLength(100);
+                b.Property(p => p.LastName).IsRequired().HasMaxLength(100);
+            });
 
-            builder.Entity<HomeAppointment>().Property(a => a.AppointmentId).UseSqlServerIdentityColumn();
+            builder.Entity<Appointment>(b =>
+            {
+                b.HasKey(a => a.Id);
+                b.Property(a => a.Id).ValueGeneratedOnAdd().HasColumnType("int");
+                b.HasOne(a => a.Patient).WithMany(p => p.Appointments).HasForeignKey(a => a.PatientId);
+                b.HasOne(a => a.Doctor).WithMany(d => d.Appointments).HasForeignKey(a => a.DoctorId).OnDelete(DeleteBehavior.Restrict);
 
-            builder.Entity<HomeAppointment>().HasOne(a => a.Patient).WithMany(p => p.HomeAppointments).OnDelete(DeleteBehavior.Restrict);
-            builder.Entity<HomeAppointment>().HasOne(a => a.Tenant).WithMany().OnDelete(DeleteBehavior.Restrict);
+                b.HasDiscriminator<string>("AppointmentType")
+                    .HasValue<Appointment>("Base")
+                    .HasValue<HomeAppointment>("Home")
+                    .HasValue<ClinicAppointment>("Clinic");
 
-            builder.Entity<Medicine>().HasOne(m => m.Tenant).WithMany().OnDelete(DeleteBehavior.Restrict);
-
-            builder.Entity<Doctor>().Property(d => d.DoctorId).UseSqlServerIdentityColumn();
-            builder.Entity<Patient>().Property(p => p.PatientId).UseSqlServerIdentityColumn();
-
+                b.HasDiscriminator<string>("AppointmentType")
+                    .HasValue<Appointment>("Base")
+                    .HasValue<HomeAppointment>("Home")
+                    .HasValue<ClinicAppointment>("Clinic");
+            });
         }
-
-        public DbSet<Tenant> Tenants { get; set; }
-
-        public DbSet<Patient> Patients { get; set; }
-
-        public DbSet<Doctor> Doctors { get; set; }
-
-        public DbSet<ClinicAppointment> ClinicAppointments { get; set; }
-
-        public DbSet<HomeAppointment> HomeAppointments { get; set; }
-
-        public DbSet<Medicine> Medicines { get; set; }
-
-        public DbSet<ExpensesSummary> ExpensesSummaries { get; set; }
-
-        public DbSet<PatientsSummary> PatientsSummaries { get; set; }
-
-        public DbSet<ClinicSummary> ClinicSummaries { get; set; }
-
-        public DbSet<Tip> Tips { get; set; }
     }
 }

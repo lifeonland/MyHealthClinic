@@ -4,7 +4,7 @@ namespace MyHealth.Model
 {
     public class HomeAppointment : Appointment
     {
-        public string Address { get; set; }
+        public string Address { get; set; } = null!;
 
         public double Latitude { get; set; }
 
@@ -17,10 +17,8 @@ namespace MyHealth.Model
 
         public DateTimeOffset? CreatedAt { get; set; }
 
-        public string Id { get; set; }
-
         public DateTimeOffset? UpdatedAt { get; set; }
 
-        public byte[] Version { get; set; }
+        public byte[] Version { get; set; } = null!;
     }
 }

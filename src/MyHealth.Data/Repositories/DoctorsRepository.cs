@@ -24,6 +24,7 @@ namespace MyHealth.Data.Repositories
                 .Where(ic => !ic.Deleted)
                 .SingleOrDefaultAsync();
 
+            if (doctor == null) return null;
             return Build(doctor);
         }
 

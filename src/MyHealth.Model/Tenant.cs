@@ -10,16 +10,16 @@ namespace MyHealth.Model
         [NotMapped]
         public int PatientId { get; set; }
 
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
 
-        public string Address { get; set; }
+        public string Address { get; set; } = null!;
 
-        public string City { get; set; }
+        public string City { get; set; } = null!;
 
         public int WaitTimeAvg { get; set; }
 
-        public string Creator { get; set; }
+        public string Creator { get; set; } = null!;
 
-        public string AssociatedUsername { get; set; }
+        public string AssociatedUsername { get; set; } = null!;
     }
 }

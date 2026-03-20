@@ -7,12 +7,12 @@ namespace MyHealth.Model
 
         public System.DateTime Date { get; set; }
 
-        public string Title { get; set; }
+        public string Title { get; set; } = null!;
 
-        public string Content { get; set; }
+        public string Content { get; set; } = null!;
 
         public int TenantId { get; set; }
 
-        public Tenant Tenant { get; set; }
+        public Tenant Tenant { get; set; } = null!;
     }
 }

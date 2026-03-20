@@ -74,7 +74,7 @@ namespace MyHealth.Data.Repositories
                 Visited = appointment.Visited,
                 Patient = new Patient()
                 {
-                    Name = appointment.Patient.Name,
+                    FirstName = appointment.Patient.FirstName,
                     Picture = appointment.Patient.Picture,
                     ClinicId = appointment.Patient.ClinicId,
                 }

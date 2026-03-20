@@ -40,10 +40,10 @@
                                 var base64 = Convert.ToBase64String(item.Patient.Picture);
                                 var imgSrc = $"data:image/gif;base64,{base64}";
                             }
-                            <img class="grid-image" src="@imgSrc" alt="@item.Patient.Name">
+                            <img class="grid-image" src="@imgSrc" alt="@item.Patient.FirstName">
                         </div>
-                        <div class="grid-col-15" title="@item.Patient.Name">
-                            @Html.DisplayFor(modelItem => item.Patient.Name)
+                        <div class="grid-col-15" title="@item.Patient.FirstName">
+                            @Html.DisplayFor(modelItem => item.Patient.FirstName)
                         </div>
                         <div class="grid-col-10" title="@item.DateTime.ToString(DateFormat)">
                             <time>@item.DateTime.ToString(DateFormat)</time>

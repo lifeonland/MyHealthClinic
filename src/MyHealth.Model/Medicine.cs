@@ -7,7 +7,7 @@ namespace MyHealth.Model
 
         public int PatientId { get; set; }
 
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
 
         public double Dose { get; set; }
 
@@ -17,7 +17,7 @@ namespace MyHealth.Model
 
         public int TenantId { get; set; }
 
-        public Tenant Tenant { get; set; }
+        public Tenant Tenant { get; set; } = null!;
 
     }
 }

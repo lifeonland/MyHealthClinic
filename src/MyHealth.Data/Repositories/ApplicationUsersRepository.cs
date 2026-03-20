@@ -5,13 +5,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore; // Added for ToListAsync
 
 namespace MyHealth.Data.Repositories
 {
     public class ApplicationUsersRepository
     {
-        MyHealthContext _context;
-        UserManager<ApplicationUser> _userManager { get; set; }
+        private readonly MyHealthContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
         public ApplicationUsersRepository(MyHealthContext context, UserManager<ApplicationUser> userManager)
         {
@@ -19,21 +20,23 @@ namespace MyHealth.Data.Repositories
             _userManager = userManager;
         }
 
-        public async Task<ApplicationUser> GetAsync(string username)
+        // Changed to nullable return because user might not exist
+        public async Task<ApplicationUser?> GetAsync(string username)
         {
-            return Build(await GetByUserNameAsync(username));
+            var user = await GetByUserNameAsync(username);
+            return user != null ? Build(user) : null;
         }
 
-        public async Task<ApplicationUser> GetByUserNameAsync(string username)
+        public async Task<ApplicationUser?> GetByUserNameAsync(string username)
         {
-            var user = await _userManager.FindByNameAsync(username);
-            return user;
+            return await _userManager.FindByNameAsync(username);
         }
 
-        public async Task<ApplicationUser> GetByIdAsync(string id)
+        // FIXED: Only ONE public GetByIdAsync that takes an 'int'
+        public async Task<ApplicationUser?> GetByIdAsync(int id)
         {
-            var user = await _userManager.FindByIdAsync(id);
-            return user;
+            // Identity's FindByIdAsync ALWAYS takes a string, so we convert here
+            return await _userManager.FindByIdAsync(id.ToString());
         }
 
         public async Task<IEnumerable<ApplicationUser>> GetAsync(int pageSize, int pageCount)
@@ -53,29 +56,23 @@ namespace MyHealth.Data.Repositories
 
         public async Task<bool> AddTenantManagerAsync(ApplicationUser user, string password)
         {
-            var newUser = await addAsync(user, password);
+            var newUser = await AddInternalAsync(user, password);
             if (newUser != null)
-                await SetTenantManagerRole(newUser);
-            else
-                return false;
+                return await SetTenantManagerRole(newUser);
 
-            return true;
+            return false;
         }
 
         public async Task<bool> AddAsync(ApplicationUser user, string password)
         {
-            var newUser = await addAsync(user, password);
+            var newUser = await AddInternalAsync(user, password);
             return newUser != null;
         }
 
-        private async Task<ApplicationUser> addAsync(ApplicationUser user, string password)
+        private async Task<ApplicationUser?> AddInternalAsync(ApplicationUser user, string password)
         {
             var result = await _userManager.CreateAsync(user, password);
-
-            if (result.Succeeded)
-                return user;
-            else
-                return null;
+            return result.Succeeded ? user : null;
         }
 
         public async Task<bool> SetTenantManagerRole(ApplicationUser user)
@@ -86,47 +83,51 @@ namespace MyHealth.Data.Repositories
 
         public async Task<bool> UpdateAsync(ApplicationUser user)
         {
+            // This now calls the public GetByIdAsync(int id) correctly
             var existingUser = await GetByIdAsync(user.Id);
+
+            if (existingUser == null) return false;
 
             existingUser.FirstName = user.FirstName;
             existingUser.LastName = user.LastName;
             existingUser.Email = user.Email;
             existingUser.UserName = user.UserName;
+            existingUser.TenantId = user.TenantId;
 
             var updateResult = await _userManager.UpdateAsync(existingUser);
-
             return updateResult.Succeeded;
         }
 
         public async Task<bool> DeleteAsync(string username)
         {
             var user = await GetByUserNameAsync(username);
-
             if (user != null)
-                return (await _userManager.DeleteAsync(user)).Succeeded;
-            else
-                return false;
+            {
+                var result = await _userManager.DeleteAsync(user);
+                return result.Succeeded;
+            }
+            return false;
         }
 
         public async Task<bool> ChangePassword(ApplicationUser user, string password)
         {
             await _userManager.RemovePasswordAsync(user);
             var result = await _userManager.AddPasswordAsync(user, password);
-
             return result.Succeeded;
         }
 
         private ApplicationUser Build(ApplicationUser user)
         {
-            var _user = new ApplicationUser { };
-            _user.Id = user.Id;
-            _user.FirstName = user.FirstName;
-            _user.LastName = user.LastName;
-            _user.Email = user.Email;
-            _user.UserName = user.UserName;
-            _user.TenantId = user.TenantId;
-
-            return _user;
+            // Standard mapping logic
+            return new ApplicationUser
+            {
+                Id = user.Id,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email,
+                UserName = user.UserName,
+                TenantId = user.TenantId
+            };
         }
     }
 }

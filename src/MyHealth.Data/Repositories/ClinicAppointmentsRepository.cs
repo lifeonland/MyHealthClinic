@@ -96,7 +96,7 @@ namespace MyHealth.Data.Repositories
                     PatientId = appointment.Patient.PatientId,
                     DateOfBirth = appointment.Patient.DateOfBirth,
                     Gender = appointment.Patient.Gender, 
-                    Name = appointment.Patient.Name,
+                    FirstName = appointment.Patient.FirstName,
                     ClinicId = appointment.Patient.ClinicId,
                     Picture = appointment.Patient.Picture,
                     Age = appointment.Patient.Age,

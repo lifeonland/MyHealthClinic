@@ -13,9 +13,9 @@ namespace MyHealth.Data.Infraestructure
 {
     public class MyHealthDataInitializer
     {
-        private static IServiceProvider _serviceProvider = null;
-        private static UserManager<ApplicationUser> _userManager = null;
-        private static IConfigurationRoot _configuration = null;
+        private static IServiceProvider _serviceProvider;
+        private static UserManager<ApplicationUser> _userManager;
+        private static IConfigurationRoot _configuration;
         private static readonly Random Randomize = new Random();
         private const int AppointmentMonths = 6;
         //private int attempt = 1;
@@ -316,7 +316,7 @@ namespace MyHealth.Data.Infraestructure
 
             var patient = new Patient
             {
-                Name = "Kavin Gallo",
+                FirstName = "Kavin Gallo",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "appdev232@outlook.com",
                 Deleted = false,
@@ -338,7 +338,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "Scott Hanselman",
+                FirstName = "Scott Hanselman",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "scottha@outlook.com",
                 Deleted = false,
@@ -359,7 +359,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "Cesar de la Torre",
+                FirstName = "Cesar de la Torre",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "cesar@outlook.com",
                 Deleted = false,
@@ -380,7 +380,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "Scott Guthrie",
+                FirstName = "Scott Guthrie",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "scott@outlook.com",
                 Deleted = false,
@@ -402,7 +402,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "David Carmona",
+                FirstName = "David Carmona",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "dcarmona@outlook.com",
                 Deleted = false,
@@ -423,7 +423,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "David Salgado",
+                FirstName = "David Salgado",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "dsalgado@outlook.com",
                 Deleted = false,
@@ -444,7 +444,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "Dmitry Lyalin",
+                FirstName = "Dmitry Lyalin",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "dlyalin@outlook.com",
                 Deleted = false,
@@ -465,7 +465,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "Erika Ehrli Cabral",
+                FirstName = "Erika Ehrli Cabral",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "erehrlic@outlook.com",
                 Deleted = false,
@@ -486,7 +486,7 @@ namespace MyHealth.Data.Infraestructure
 
             patient = new Patient
             {
-                Name = "Mitra Azizirad",
+                FirstName = "Mitra Azizirad",
                 Address = "Madison Ave 10037, New York, NY 10037",
                 Email = "mazizirad@outlook.com",
                 Deleted = false,
@@ -685,7 +685,7 @@ namespace MyHealth.Data.Infraestructure
                         TenantId = tenantId,
                         IsUrgent = true,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -701,7 +701,7 @@ namespace MyHealth.Data.Infraestructure
                         IsUrgent = false,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
                         TenantId = tenantId,
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -717,7 +717,7 @@ namespace MyHealth.Data.Infraestructure
                         IsUrgent = false,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
                         TenantId = tenantId,
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -733,7 +733,7 @@ namespace MyHealth.Data.Infraestructure
                         IsUrgent = true,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
                         TenantId = tenantId,
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -749,7 +749,7 @@ namespace MyHealth.Data.Infraestructure
                         IsUrgent = true,
                         TenantId = tenantId,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -765,7 +765,7 @@ namespace MyHealth.Data.Infraestructure
                         Visited = false,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
                         TenantId = tenantId,
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -781,7 +781,7 @@ namespace MyHealth.Data.Infraestructure
                         IsUrgent = false,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
                         TenantId = tenantId,
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
 
@@ -797,7 +797,7 @@ namespace MyHealth.Data.Infraestructure
                         IsUrgent = false,
                         Description = "Follow up in order to determine the effectiveness of treatment received",
                         TenantId = tenantId,
-                        Id = Guid.NewGuid().ToString()
+                        //Id = Guid.NewGuid().ToString()
                     };
                     visits.Add(visit);
                 }

@@ -13,11 +13,13 @@ using MyHealth.Model;
 using Acheve.AspNetCore.TestHost.Security;
 using MyHealth.Data.Infraestructure;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.AspNetCore.Identity;
 
 namespace MyHealth.API
 {
     public class TestStartup
     {
+        [System.Obsolete]
         public TestStartup(IHostingEnvironment env)
         {
             // Set up configuration sources.
@@ -66,9 +68,9 @@ namespace MyHealth.API
 
             app.UseTestServerAuthentication();
 
-            app.UseExceptionHandler(builder =>
+            _ = app.UseExceptionHandler(static builder =>
             {
-                builder.Run(context =>
+                builder.Run(handler: static context =>
                 {
                     context.Response.StatusCode = 500;
                     return Task.FromResult(0);

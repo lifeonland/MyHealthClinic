@@ -28,7 +28,7 @@ namespace MyHealth.Data.Repositories
         {
             var patients = await _context.Patients
                 .Where(p => p.TenantId == tenantId && !p.Deleted)
-                .OrderByDescending(p => p.Name)
+                .OrderByDescending(p => p.FirstName)
                 .Skip(pageSize * pageCount)
                 .Take(pageSize)
                 .ToListAsync();
@@ -41,8 +41,8 @@ namespace MyHealth.Data.Repositories
         {
             var patients = await _context.Patients
                 .Where(p => p.TenantId == tenantId && !p.Deleted)
-                .Where(p => p.Name.StartsWith(name))
-                .OrderBy(p => p.Name)
+                .Where(p => p.FirstName.StartsWith(name))
+                .OrderBy(p => p.FirstName)
                 .Take(count)
                 .ToListAsync();
 
@@ -67,7 +67,7 @@ namespace MyHealth.Data.Repositories
             {
                 PatientId = patient.PatientId,
                 Gender = patient.Gender,
-                Name = patient.Name,
+                FirstName = patient.FirstName,
                 ClinicId = patient.ClinicId,
                 Picture = patient.Picture,
                 Age = patient.Age,
